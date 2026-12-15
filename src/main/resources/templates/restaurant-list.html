@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+<head>
+<meta charset="UTF-8">
+<title>レストラン一覧</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>レストラン検索</h2>
+<form th:action="@{/restaurant-search}" method="POST" th:object="${restaurantSearchForm}">
+	【店舗名】（部分一致）<br>
+  <!-- 初期値も設定できるフィールド -->
+   	<input type="text" th:field="*{restaurantName}"><br>
+	<br>
+   	<input type="submit" value="検索" class="btn">
+</form>
+
+<!-- タイムリーフifはtrueであれば要素が有効になる -->
+<div th:if="${restaurantList} != null">
+	<h2>レストラン一覧</h2>
+
+	<table class="restaurant-list">
+		<tr>
+<!-- レビューのカラムは2列分の項目 -->
+			<th colspan="2">レビュー</th><th>店舗ID</th><th>店舗名</th><th>キャッチフレーズ</th><th>平均評価</th>
+		</tr>
+<!-- イーチはmodelのデータを1件ずつ取り出して処理したい場合に使用する、取り出した1件分のデータを入れる変数名restaurant　: ${restaurantList}はサーバーの配列 -->
+		<tr th:each="restaurant : ${restaurantList}">
+      <!-- ループ変数から取得してサーバーのリストを1件ずつ表示する -->
+      <td>
+<!-- 店舗一覧から特定店舗のレビュー一覧に遷移する -->
+        <form th:action="@{/search-review}" method="post">
+          <input type="hidden" name="restaurantId" th:value="${restaurant.restaurantId}">
+          <input type="hidden" name="restaurantName" th:value="${restaurant.restaurantName}">
+          <input type="submit" value="一覧" class="tbtn">
+        </form>
+      </td>
+      <td>
+        <!-- 各行の左側列にフォーム追加、レビュー登録ができる -->
+        <!-- show-review-formはレビュー登録画面の初期表示 -->
+        <form th:action="@{/show-review-form}" method="post">
+          <input type="hidden" name="restaurantId" th:value="${restaurant.restaurantId}">
+          <input type="hidden" name="restaurantName" th:value="${restaurant.restaurantName}">
+          <input type="submit" value="登録" class="tbtn">
+        </form>
+      </td>
+			<td th:text="${restaurant.restaurantId}"></td>
+			<td th:text="${restaurant.restaurantName}"></td>
+			<td th:text="${restaurant.catchPhrase}"></td>
+			<td th:text="${restaurant.formatAverageRating()}"></td>
+		</tr>
+
+	</table>
+
+</div>
+
+</body>
+</html>

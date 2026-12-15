@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>レビュー登録確認</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+		<!-- ${モデル内の属性名.フィールド定義名}ReviewRegistFormではなく小文字始まり -->
+	<h2>レビュー登録確認</h2>
+  <!-- 【店舗】<br>
+  <P th:text="${reviewRegistForm.restaurantId}"></P><br><br>
+  【利用者ID】<br>
+  <P th:text="${reviewRegistForm.userId}"></P><br><br>
+  【来店日】<br>
+  <P th:text="${reviewRegistForm.visiDate}"></P><br><br>
+  【評価】(1-5)<br>
+  <P th:text="${reviewRegistForm.rating}"></P><br><br>
+  【一言コメント】<br>
+  <P th:text="${reviewRegistForm.comment}"></P><br><br>
+
+  <a th:href="@{/show-review-form}">入力画面に戻る</a> -->
+
+  <!-- ドット記法の省略ができる -->
+  <table th:object="${reviewRegistForm}" class="confirm-table">
+    <tr>
+      <!-- 店舗のIDと店舗名の間に空白を入れて見やすくする -->
+      <td class="guide">【店舗】</td>
+      <td th:text="*{restaurantId} + ' ' + *{restaurantName} "></td>
+    </tr>
+    <tr>
+      <td class="guide">【利用者ID】</td>
+      <td th:text="*{userId}"></td>
+    </tr>
+    <tr>
+      <td class="guide">【来店日】</td>
+      <td th:text="*{visitDate}"></td>
+    </tr>
+    <tr>
+      <td class="guide">【評価】(1-5)</td>
+      <td th:text="*{rating}"></td>
+    </tr>
+    <tr>
+      <td class="guide"></td>
+      <td th:text="*{comment}"></td>
+    </tr>
+  </table>
+  <br>
+  <br>
+  <!-- <a th:href="@{/show-review-form}">入力画面に戻る</a> -->
+  <!-- 登録処理を送信するフォームタグで非表示 -->
+  <form th:action="@{/confirm-regist-review}" method="post" th:object="${reviewRegistForm}">
+    <input type="hidden" th:field="*{restaurantId}">
+    <input type="hidden" th:field="*{userId}">
+    <input type="hidden" th:field="*{visitDate}">
+    <input type="hidden" th:field="*{rating}">
+    <input type="hidden" th:field="*{comment}">
+    <input type="submit" value="登録実行" class="btn">
+  </form>
+  <!-- レビュー登録にもどる -->
+    <form th:action="@{/show-review-form-ret}" method="post" th:object="${reviewRegistForm}">
+    <input type="hidden" th:field="*{restaurantId}">
+    <!-- 登録画面に店舗名があるので店舗名の送信パラメータを追加する -->
+    <input type="hidden" th:field="*{restaurantName}">
+    <input type="hidden" th:field="*{userId}">
+    <input type="hidden" th:field="*{visitDate}">
+    <input type="hidden" th:field="*{rating}">
+    <input type="hidden" th:field="*{comment}">
+    <input type="submit" value="戻る" class="btn">
+  </form>
+</body>
+</html>

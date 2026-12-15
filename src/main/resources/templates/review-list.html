@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>レビュー一覧</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <h2>レビュー一覧</h2>
+    <div th:object="${reviewSearchForm}">
+<!-- backendからの店舗ID、店舗名, レビューリストコントローラーのオブジェクト指定(modelにあるデータはポストマッピング) -->
+      【店舗】<br>
+      <p th:text="*{restaurantId} + '　' + *{restaurantName}" ></p>
+    </div>
+    <br>
+<!-- model内にレビューリストオブジェクトがなければ要素表示する -->
+    <div th:if="${reviewList} == null">
+      （レビューが存在しません）
+    </div>
+
+<!-- modelにreviewListがある場合は表示 -->
+    <div th:if="${reviewList} != null">
+      <table class="review-list">
+        <tr>
+<!-- 5の列設定 -->
+          <th>レビュー</th><th>ID </th><th>ユーザー </th><th>来店日 </th><th>評価 </th><th>一言コメント </th>
+        </tr>
+
+<!-- 1件ずつレビュー変数.5項目で繰返しをする -->
+        <tr th:each="review : ${reviewList}">
+          <td>
+<!-- 編集用の初期値送信 -->
+            <form th:action="@{/show-edit-form}" method="post">
+              <!-- ネームはreviewEditFormのフィールド名と一致 , valueのレビューIDはレビュー一覧の行で表示している値-->
+              <input type="hidden" name="reviewId" th:value="${review.reviewId}">
+              <!-- 店舗名、店舗IDは一覧にはない、ReviewSearchFormの検索用フォームから渡される -->
+              <input type="hidden" name="restaurantId" th:value="${reviewSearchForm.restaurantId}">
+              <input type="hidden" name="restaurantName" th:value="${reviewSearchForm.restaurantName}">
+              <input type="hidden" name="userId" th:value="${review.userId}">
+              <input type="hidden" name="visitDate" th:value="${review.visitDate}">
+              <input type="hidden" name="rating" th:value="${review.rating}">
+              <input type="hidden" name="comment" th:value="${review.comment}">
+              <input type="submit" value="編集" class="tbtn">
+            </form>
+          </td>
+
+          <td th:text="${review.reviewId}"></td>
+          <td th:text="${review.userId}"></td>
+          <td th:text="${review.visitDate}"></td>
+          <td th:text="${review.rating}"></td>
+          <td th:text="${review.comment}"></td>
+        </tr>
+
+      </table>
+
+    </div>
+    <br>
+    <a th:href="@{/top}">トップページに戻る</a>
+
+</body>
+</html>

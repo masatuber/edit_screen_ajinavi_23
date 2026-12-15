@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>error</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+  <h2>エラー</h2>
+  <br>
+  <p class="error-msg">エラーが発生しました。</p>
+  <p class="error-msg" th:text="${status} + '　' + ${error}"></p>
+  <br>
+  <a th:href="@{/top}">トップページに戻る</a>
+</body>
+</html>
+<!-- 
+エラーページの中ではいくつかの情報を出力することが可能。
+/error マッピングは Spring Boot の DefaultErrorAttributes クラスで実装されていて、API リファレンスには出力できる項目が載っている。
+-->

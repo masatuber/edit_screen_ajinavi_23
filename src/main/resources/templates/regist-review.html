@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>レビュー登録</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+  <!-- フォームタグにオブジェクト設定、各項目はフォームクラスオブジェクトからフィールドを参照させる -->
+  <h2>レビュー登録</h2>
+  <form th:action="@{/regist-review}" th:object="${reviewRegistForm}" method="post">
+    【店舗ID】<br>
+    <!-- <input type="text" th:field="*{restaurantId}"> -->
+    <P th:text="*{restaurantId} + ' ' + *{restaurantName} "></P>  <!--th:objectからのデータ表示 、店舗のIDと店舗名の間に空白を入れて見やすくする -->
+    <!-- 非表示で送信データの要素を設定 -->
+    <input type="hidden" th:field="*{restaurantId}">
+    <input type="hidden" th:field="*{restaurantName}">
+    <br>
+    <!-- 非表示で送信データの要素を設定 -->
+
+    <div th:if="${#fields.hasErrors('restaurantId')}" th:errors="*{restaurantId}" class="error-msg"></div>
+    <br>
+    【利用者ID】<br>
+    <input type="text" th:field="*{userId}"><br>
+    <div th:if="${#fields.hasErrors('userId')}" th:errors="*{userId}" class="error-msg"></div>
+    <br>
+    【来店日】<br>
+    <input type="date" th:field="*{visitDate}"><br>
+    <div th:if="${#fields.hasErrors('visitDate')}" th:errors="*{visitDate}" class="error-msg"></div>
+    <br>
+    【評価】(1-5)<br>
+    <!-- <input type="text" th:field="*{rating}"><br> -->
+    <select th:field="*{rating}">  <!-- name=レイティングと展開され、送信パラメータ名のこと  -->
+      <option value="0">選択してください。 </option>   <!--選択しては0の初期値とする -->
+<!-- 固定のオプション1-5がはいる、選択肢として設定 -->
+<!-- #numbers.sequenceは1から5までの数字のシーケンスを作成するため オプション変数で一時的に代入し処理する-->
+      <option th:each="option : ${#numbers.sequence(1,5)}"
+        th:value="${option}"
+        th:text="${option}"
+        th:selected="${option == rating}"
+      >
+      </option>
+      <!-- valueは選択時の値が送信、オプションと確認画面に送ったレイティングと一致したらselected属性を付与する
+      （選択が選ばれた状態で画面戻っても残すのに必要）
+      -->
+    </select><br>
+
+    <div th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}" class="error-msg"></div>
+    <br>
+    【一言コメント】<br>
+    <input type="text" th:field="*{comment}" class="comment"><br>
+    <div th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}" class="error-msg"></div>
+    <br>
+    <input type="submit" value="登録" class="btn">
+
+  </form>
+
+  <br>
+  <a th:href="@{/top}">トップページに戻る</a>
+</body>
+
+</html>
